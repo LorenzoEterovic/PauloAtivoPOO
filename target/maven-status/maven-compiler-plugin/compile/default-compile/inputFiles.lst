@@ -1,0 +1,10 @@
+/workspaces/PauloAtivoPOO/src/main/java/com/example/biblioteca/controller/LivroController.java
+/workspaces/PauloAtivoPOO/src/main/java/com/example/biblioteca/repository/EditoraRepository.java
+/workspaces/PauloAtivoPOO/src/main/java/com/example/biblioteca/model/ItemBiblioteca.java
+/workspaces/PauloAtivoPOO/src/main/java/com/example/biblioteca/model/Livro.java
+/workspaces/PauloAtivoPOO/src/main/java/com/example/biblioteca/service/LivroService.java
+/workspaces/PauloAtivoPOO/src/main/java/com/example/biblioteca/model/Autor.java
+/workspaces/PauloAtivoPOO/src/main/java/com/example/biblioteca/BibliotecaApplication.java
+/workspaces/PauloAtivoPOO/src/main/java/com/example/biblioteca/model/Editora.java
+/workspaces/PauloAtivoPOO/src/main/java/com/example/biblioteca/repository/AutorRepository.java
+/workspaces/PauloAtivoPOO/src/main/java/com/example/biblioteca/repository/LivroRepository.java
