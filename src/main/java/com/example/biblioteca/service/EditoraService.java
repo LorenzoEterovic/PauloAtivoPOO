@@ -1,6 +1,7 @@
 package com.example.biblioteca.service;
 
 import com.example.biblioteca.model.Editora;
+import com.example.biblioteca.model.EditoraDTO;
 import com.example.biblioteca.repository.EditoraRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
@@ -28,16 +29,19 @@ public class EditoraService {
         return opt.orElseThrow(() -> new EntityNotFoundException("Editora não encontrada com id: " + id));
     }
 
-    public Editora salvar(Editora editora) {
+    public Editora salvar(EditoraDTO dto) {
+        Editora editora = new Editora();
+        editora.setNome(dto.nome());
+        editora.setCidade(dto.cidade());
         return editoraRepository.save(editora);
     }
 
-    public Editora atualizar(Long id, Editora editoraAtualizada) {
+    public Editora atualizar(Long id, EditoraDTO dto) {
         Editora existente = editoraRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Editora não encontrada com id: " + id));
 
-        existente.setNome(editoraAtualizada.getNome());
-        existente.setCidade(editoraAtualizada.getCidade());
+        existente.setNome(dto.nome());
+        existente.setCidade(dto.cidade());
         return editoraRepository.save(existente);
     }
 

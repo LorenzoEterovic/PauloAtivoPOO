@@ -1,5 +1,6 @@
 package com.example.biblioteca.model;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
@@ -21,10 +22,12 @@ public class Livro extends ItemBiblioteca {
     private Integer paginas;
 
     @ManyToOne(fetch = FetchType.LAZY)
+        @JsonManagedReference("editora-livro")
     @JoinColumn(name = "editora_id")
     private Editora editora;
 
     @ManyToMany
+        @JsonManagedReference("livro-autor")
     @JoinTable(name = "livro_autor",
             joinColumns = @JoinColumn(name = "livro_id"),
             inverseJoinColumns = @JoinColumn(name = "autor_id"))

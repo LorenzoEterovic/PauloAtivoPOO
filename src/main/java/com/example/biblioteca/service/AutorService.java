@@ -1,6 +1,7 @@
 package com.example.biblioteca.service;
 
 import com.example.biblioteca.model.Autor;
+import com.example.biblioteca.model.AutorDTO;
 import com.example.biblioteca.repository.AutorRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
@@ -28,15 +29,17 @@ public class AutorService {
         return opt.orElseThrow(() -> new EntityNotFoundException("Autor não encontrado com id: " + id));
     }
 
-    public Autor salvar(Autor autor) {
+    public Autor salvar(AutorDTO dto) {
+        Autor autor = new Autor();
+        autor.setNome(dto.nome());
         return autorRepository.save(autor);
     }
 
-    public Autor atualizar(Long id, Autor autorAtualizado) {
+    public Autor atualizar(Long id, AutorDTO dto) {
         Autor existente = autorRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Autor não encontrado com id: " + id));
 
-        existente.setNome(autorAtualizado.getNome());
+        existente.setNome(dto.nome());
         return autorRepository.save(existente);
     }
 

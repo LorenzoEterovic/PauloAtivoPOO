@@ -1,6 +1,7 @@
 package com.example.biblioteca.controller;
 
 import com.example.biblioteca.model.Livro;
+import com.example.biblioteca.model.LivroDTO;
 import com.example.biblioteca.service.LivroService;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.http.HttpHeaders;
@@ -29,7 +30,7 @@ public class LivroController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Livro> buscarPorId(@PathVariable Long id) {
+    public ResponseEntity<Livro> buscarPorId(@PathVariable("id") Long id) {
         try {
             Livro livro = livroService.buscarPorId(id);
             return ResponseEntity.ok(livro);
@@ -39,8 +40,8 @@ public class LivroController {
     }
 
     @PostMapping
-    public ResponseEntity<Livro> criar(@RequestBody Livro livro) {
-        Livro salvo = livroService.salvar(livro);
+    public ResponseEntity<Livro> criar(@RequestBody LivroDTO livroDto) {
+        Livro salvo = livroService.salvar(livroDto);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}")
                 .buildAndExpand(salvo.getId()).toUri();
         HttpHeaders headers = new HttpHeaders();
@@ -49,9 +50,9 @@ public class LivroController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Livro> atualizar(@PathVariable Long id, @RequestBody Livro livro) {
+    public ResponseEntity<Livro> atualizar(@PathVariable("id") Long id, @RequestBody LivroDTO livroDto) {
         try {
-            Livro atualizado = livroService.atualizar(id, livro);
+            Livro atualizado = livroService.atualizar(id, livroDto);
             return ResponseEntity.ok(atualizado);
         } catch (EntityNotFoundException ex) {
             return ResponseEntity.notFound().build();
@@ -59,7 +60,7 @@ public class LivroController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletar(@PathVariable Long id) {
+    public ResponseEntity<Void> deletar(@PathVariable("id") Long id) {
         try {
             livroService.deletar(id);
             return ResponseEntity.noContent().build();

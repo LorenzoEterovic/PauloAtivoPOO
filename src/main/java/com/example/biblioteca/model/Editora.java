@@ -1,5 +1,6 @@
 package com.example.biblioteca.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -23,6 +24,7 @@ public class Editora {
     private String cidade;
 
     @OneToMany(mappedBy = "editora", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonBackReference("editora-livro")
     private List<Livro> livros = new ArrayList<>();
 
     public Editora() {

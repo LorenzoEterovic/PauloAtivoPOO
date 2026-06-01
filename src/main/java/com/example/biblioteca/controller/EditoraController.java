@@ -1,6 +1,7 @@
 package com.example.biblioteca.controller;
 
 import com.example.biblioteca.model.Editora;
+import com.example.biblioteca.model.EditoraDTO;
 import com.example.biblioteca.service.EditoraService;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.http.HttpHeaders;
@@ -29,7 +30,7 @@ public class EditoraController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Editora> buscarPorId(@PathVariable Long id) {
+    public ResponseEntity<Editora> buscarPorId(@PathVariable("id") Long id) {
         try {
             Editora editora = editoraService.buscarPorId(id);
             return ResponseEntity.ok(editora);
@@ -39,8 +40,8 @@ public class EditoraController {
     }
 
     @PostMapping
-    public ResponseEntity<Editora> criar(@RequestBody Editora editora) {
-        Editora salvo = editoraService.salvar(editora);
+    public ResponseEntity<Editora> criar(@RequestBody EditoraDTO editoraDto) {
+        Editora salvo = editoraService.salvar(editoraDto);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}")
                 .buildAndExpand(salvo.getId()).toUri();
         HttpHeaders headers = new HttpHeaders();
@@ -49,9 +50,9 @@ public class EditoraController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Editora> atualizar(@PathVariable Long id, @RequestBody Editora editora) {
+    public ResponseEntity<Editora> atualizar(@PathVariable("id") Long id, @RequestBody EditoraDTO editoraDto) {
         try {
-            Editora atualizado = editoraService.atualizar(id, editora);
+            Editora atualizado = editoraService.atualizar(id, editoraDto);
             return ResponseEntity.ok(atualizado);
         } catch (EntityNotFoundException ex) {
             return ResponseEntity.notFound().build();
@@ -59,7 +60,7 @@ public class EditoraController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletar(@PathVariable Long id) {
+    public ResponseEntity<Void> deletar(@PathVariable("id") Long id) {
         try {
             editoraService.deletar(id);
             return ResponseEntity.noContent().build();

@@ -1,5 +1,6 @@
 package com.example.biblioteca.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -20,6 +21,7 @@ public class Autor {
     private String nome;
 
     @ManyToMany(mappedBy = "autores")
+    @JsonBackReference("livro-autor")
     private Set<Livro> livros = new HashSet<>();
 
     public Autor() {
